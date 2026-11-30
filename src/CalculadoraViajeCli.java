@@ -1,0 +1,66 @@
+import java.util.Scanner;
+
+public class CalculadoraViajeCli {
+
+    private final CalculadoraViaje calculadora;
+    private final Scanner scanner;
+
+    public CalculadoraViajeCli() {
+        this.calculadora = new CalculadoraViaje();
+        this.scanner = new Scanner(System.in);
+    }
+
+    public void iniciar() {
+        int opcion = 0;
+
+        do {
+            mostrarMenu();
+            if (scanner.hasNextInt()) {
+                opcion = scanner.nextInt();
+                scanner.nextLine();
+                procesarOpcion(opcion);
+            } else {
+                System.out.println("Entrada inválida. Por favor ingrese un número del 1 al 5.");
+                scanner.nextLine();
+            }
+        } while (opcion != 5);
+
+        scanner.close();
+    }
+
+    private void mostrarMenu() {
+        System.out.println("\n=== Calculadora de Viaje ===");
+        System.out.println("1. Calcular tiempo estimado de viaje");
+        System.out.println("2. Calcular combustible necesario");
+        System.out.println("3. Calcular costo del combustible");
+        System.out.println("4. Calcular costo total del viaje");
+        System.out.println("5. Salir");
+        System.out.print("Seleccione una opción: ");
+    }
+
+    private void procesarOpcion(int opcion) {
+        switch (opcion) {
+            case 1:
+                // TODO (Dev 1): solicitar distancia y velocidad, llamar a calculadora.calcularTiempoViaje()
+                System.out.println("Módulo 1 pendiente de implementación (feature/tiempo-viaje).");
+                break;
+            case 2:
+                // TODO (Dev 2): solicitar distancia y consumo, llamar a calculadora.calcularCombustibleNecesario()
+                System.out.println("Módulo 2 pendiente de implementación (feature/combustible-necesario).");
+                break;
+            case 3:
+                // TODO (Dev 3): solicitar litros y precio por litro, llamar a calculadora.calcularCostoCombustible()
+                System.out.println("Módulo 3 pendiente de implementación (feature/costo-combustible).");
+                break;
+            case 4:
+                // TODO (Dev 4): solicitar costo combustible y otros gastos, llamar a calculadora.calcularCostoTotalViaje()
+                System.out.println("Módulo 4 pendiente de implementación (feature/costo-total-viaje).");
+                break;
+            case 5:
+                System.out.println("Saliendo de Calculadora de Viaje...");
+                break;
+            default:
+                System.out.println("Opción no válida. Seleccione entre 1 y 5.");
+        }
+    }
+}
