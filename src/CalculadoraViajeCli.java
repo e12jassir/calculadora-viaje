@@ -45,8 +45,12 @@ public class CalculadoraViajeCli {
                 System.out.println("Módulo 1 pendiente de implementación (feature/tiempo-viaje).");
                 break;
             case 2:
-                // TODO (Dev 2): solicitar distancia y consumo, llamar a calculadora.calcularCombustibleNecesario()
-                System.out.println("Módulo 2 pendiente de implementación (feature/combustible-necesario).");
+                System.out.print("Ingrese la distancia del viaje en kilómetros: ");
+                double distancia = scanner.nextDouble();
+                System.out.print("Ingrese el consumo del vehículo en km por litro: ");
+                double consumo = scanner.nextDouble();
+                double litros = calculadora.calcularCombustibleNecesario(distancia, consumo);
+                System.out.println("Combustible necesario: " + litros + " litros");
                 break;
             case 3:
                 // TODO (Dev 3): solicitar litros y precio por litro, llamar a calculadora.calcularCostoCombustible()
