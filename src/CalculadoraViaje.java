@@ -1,7 +1,14 @@
 public class CalculadoraViaje {
 
-    // TODO (Dev 1 - feature/tiempo-viaje):
-    // Implementar calcularTiempoViaje(double distanciaKm, double velocidadKmH)
+    /**
+     * Calcula el tiempo estimado de viaje en horas.
+     */
+    public double calcularTiempoViaje(double distanciaKm, double velocidadKmH) {
+        if (distanciaKm < 0 || velocidadKmH <= 0) {
+            throw new IllegalArgumentException("La distancia no puede ser negativa y la velocidad debe ser mayor a cero.");
+        }
+        return distanciaKm / velocidadKmH;
+    }
 
     // TODO (Dev 2 - feature/combustible-necesario):
     // Implementar calcularCombustibleNecesario(double distanciaKm, double consumoKmPorLitro)
