@@ -41,8 +41,14 @@ public class CalculadoraViajeCli {
     private void procesarOpcion(int opcion) {
         switch (opcion) {
             case 1:
-                // TODO (Dev 1): solicitar distancia y velocidad, llamar a calculadora.calcularTiempoViaje()
-                System.out.println("Módulo 1 pendiente de implementación (feature/tiempo-viaje).");
+                try {
+                    double distancia = leerDouble("Ingrese la distancia del viaje en km: ");
+                    double velocidad = leerDouble("Ingrese la velocidad promedio en km/h: ");
+                    double horas = calculadora.calcularTiempoViaje(distancia, velocidad);
+                    System.out.printf("Tiempo estimado de viaje: %.2f horas%n", horas);
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
                 break;
             case 2:
                 System.out.print("Ingrese la distancia del viaje en kilómetros: ");
@@ -65,6 +71,19 @@ public class CalculadoraViajeCli {
                 break;
             default:
                 System.out.println("Opción no válida. Seleccione entre 1 y 5.");
+        }
+    }
+
+    private double leerDouble(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            if (scanner.hasNextDouble()) {
+                double valor = scanner.nextDouble();
+                scanner.nextLine();
+                return valor;
+            }
+            System.out.println("Entrada inválida. Por favor ingrese un número válido.");
+            scanner.nextLine();
         }
     }
 }
