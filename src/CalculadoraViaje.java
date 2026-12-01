@@ -21,6 +21,11 @@ public class CalculadoraViaje {
     // TODO (Dev 3 - feature/costo-combustible):
     // Implementar calcularCostoCombustible(double litrosNecesarios, double precioPorLitro)
 
-    // TODO (Dev 4 - feature/costo-total-viaje):
-    // Implementar calcularCostoTotalViaje(double costoCombustible, double otrosGastos)
+        // Dev 4 - feature/costo-total-viaje:
+    public double calcularCostoTotalViaje(double costoCombustible, double otrosGastos) {
+        if (costoCombustible < 0 || otrosGastos < 0) {
+            throw new IllegalArgumentException("El costo del combustible y los otros gastos no pueden ser negativos.");
+        }
+        return costoCombustible + otrosGastos;
+    }
 }

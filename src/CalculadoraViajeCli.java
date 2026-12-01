@@ -63,8 +63,14 @@ public class CalculadoraViajeCli {
                 System.out.println("Módulo 3 pendiente de implementación (feature/costo-combustible).");
                 break;
             case 4:
-                // TODO (Dev 4): solicitar costo combustible y otros gastos, llamar a calculadora.calcularCostoTotalViaje()
-                System.out.println("Módulo 4 pendiente de implementación (feature/costo-total-viaje).");
+             try {
+                double costoCombustible = leerDouble("Ingrese el costo del combustible: ");
+                double otrosGastos = leerDouble("Ingrese otros gastos del viaje: ");
+                double costoTotal = calculadora.calcularCostoTotalViaje(costoCombustible, otrosGastos);
+                System.out.printf("Costo total del viaje: $%.2f%n", costoTotal);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
                 break;
             case 5:
                 System.out.println("Saliendo de Calculadora de Viaje...");
