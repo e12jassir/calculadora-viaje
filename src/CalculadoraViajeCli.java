@@ -59,8 +59,14 @@ public class CalculadoraViajeCli {
                 System.out.println("Combustible necesario: " + litros + " litros");
                 break;
             case 3:
-                // TODO (Dev 3): solicitar litros y precio por litro, llamar a calculadora.calcularCostoCombustible()
-                System.out.println("Módulo 3 pendiente de implementación (feature/costo-combustible).");
+                try {
+                    double litrosNecesarios = leerDouble("Ingrese los litros necesarios: ");
+                    double precioPorLitro = leerDouble("Ingrese el precio por litro de combustible: ");
+                    double costoCombustible = calculadora.calcularCostoCombustible(litrosNecesarios, precioPorLitro);
+                    System.out.printf("Costo del combustible: $%.2f%n", costoCombustible);
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
                 break;
             case 4:
              try {
