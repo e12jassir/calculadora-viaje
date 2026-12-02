@@ -50,4 +50,8 @@ java -cp out Main
 
 ## Evidencias del Flujo Colaborativo
 
-*(Se completará al finalizar los Pull Requests y merges hacia `main`.)*
+Ya quedaron integrados los 4 módulos en `main` mediante Pull Request:
+- Tiempo de viaje (Esteban) - PR #2
+- Combustible necesario (Cristian) - PR #1
+- Costo del combustible (Gabriel) - PR #4
+- Costo total del viaje (Santiago) - PR #3
