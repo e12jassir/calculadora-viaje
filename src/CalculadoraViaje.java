@@ -18,8 +18,16 @@ public class CalculadoraViaje {
         return distanciaKm / consumoKmPorLitro;
     }
 
-    // TODO (Dev 3 - feature/costo-combustible):
-    // Implementar calcularCostoCombustible(double litrosNecesarios, double precioPorLitro)
+    /**
+     * Dev 3 (feature/costo-combustible): calcula el costo total del combustible
+     * en función de los litros necesarios y el precio por litro.
+     */
+    public double calcularCostoCombustible(double litrosNecesarios, double precioPorLitro) {
+        if (litrosNecesarios < 0 || precioPorLitro < 0) {
+            throw new IllegalArgumentException("Los litros necesarios y el precio por litro no pueden ser negativos.");
+        }
+        return litrosNecesarios * precioPorLitro;
+    }
 
         // Dev 4 - feature/costo-total-viaje:
     public double calcularCostoTotalViaje(double costoCombustible, double otrosGastos) {
