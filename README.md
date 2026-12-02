@@ -50,4 +50,9 @@ java -cp out Main
 
 ## Evidencias del Flujo Colaborativo
 
-*(Se completará al finalizar los Pull Requests y merges hacia `main`.)*
+| PR | Rama | Funcionalidad | Autor | Revisión y Estado |
+| :---: | :--- | :--- | :--- | :--- |
+| **#1** | `feature/combustible-necesario` | Combustible necesario | Cristian Flórez (`Kidproitb`) | Aprobado y mergeado a `main` (`576abae`) |
+| **#2** | `feature/tiempo-viaje` | Tiempo estimado de viaje | Esteban Marrugo (`e12jassir`) | Mergeado a `main` (`d018b55`) |
+| **#3** | `feature/costo-total-viaje` | Costo total del viaje | Santiago Orozco (`sntiagorozco`) | *Request changes* → corrección → aprobado y mergeado (`7c7c8a3`) |
+| **#4** | `feature/costo-combustible` | Costo del combustible | Gabriel Molina (`gmolinam2-byte`) | Aprobado y mergeado a `main` (`bedc69b`) |
